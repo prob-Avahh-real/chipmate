@@ -1,0 +1,20 @@
+{
+  "appId": "com.skat.chipmate",
+  "appName": "芯伴",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "ios": {
+    "contentInset": "automatic"
+  },
+  "android": {
+    "allowMixedContent": true
+  },
+  "plugins": {
+    "StatusBar": {
+      "style": "LIGHT",
+      "backgroundColor": "#e8efe4"
+    }
+  }
+}

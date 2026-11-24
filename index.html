@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#e8efe4" />
+  <title>芯伴 ChipMate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #e8efe4;
+      --bg-deep: #d4e0cf;
+      --ink: #1c2a22;
+      --ink-soft: #4a5c50;
+      --moss: #3d6b4f;
+      --moss-deep: #2a4a38;
+      --leaf: #6a9a72;
+      --alert: #b54a3a;
+      --paper: rgba(255, 252, 246, 0.72);
+      --line: rgba(28, 42, 34, 0.12);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --font-display: "Fraunces", "Noto Sans SC", serif;
+      --font-body: "Noto Sans SC", system-ui, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background:
+        radial-gradient(120% 80% at 10% -10%, #f4f8f1 0%, transparent 55%),
+        radial-gradient(90% 60% at 100% 0%, #c8d9c0 0%, transparent 45%),
+        linear-gradient(165deg, var(--bg), var(--bg-deep));
+      background-attachment: fixed;
+    }
+
+    body {
+      padding: calc(12px + var(--safe-top)) 16px calc(24px + var(--safe-bottom));
+    }
+
+    .app {
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      animation: rise 0.7s ease both;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 8vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--moss-deep);
+      line-height: 1;
+    }
+
+    .brand .en {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      font-family: var(--font-mono);
+    }
+
+    .hero {
+      position: relative;
+      padding: 28px 22px 24px;
+      border-radius: 28px;
+      background:
+        linear-gradient(145deg, rgba(255,252,246,0.9), rgba(232,239,228,0.55)),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 30h60M30 0v60' stroke='%233d6b4f' stroke-opacity='0.06'/%3E%3C/svg%3E");
+      border: 1px solid var(--line);
+      margin-bottom: 18px;
+      overflow: hidden;
+      animation: rise 0.85s 0.05s ease both;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -20px;
+      bottom: -30px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(106,154,114,0.35), transparent 70%);
+      pointer-events: none;
+      animation: pulse 4.5s ease-in-out infinite;
+    }
+
+    .hero .label {
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+    }
+
+    .hero .focus-name {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero .chip {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      color: var(--moss);
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge-lost {
+      display: inline-block;
+      color: var(--alert);
+      font-weight: 600;
+      font-size: 0.78rem;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    button, .btn {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, opacity 0.2s;
+    }
+
+    button:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: var(--moss);
+      color: #f7fbf5;
+      font-weight: 600;
+      flex: 1;
+    }
+    .btn-primary:hover { background: var(--moss-deep); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--moss-deep);
+      border: 1px solid var(--line);
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      animation: rise 0.9s 0.1s ease both;
+    }
+
+    .toolbar input {
+      flex: 1;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font: inherit;
+      color: var(--ink);
+      outline: none;
+    }
+    .toolbar input:focus { border-color: var(--leaf); }
+
+    .wear-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.75rem;
+      color: var(--ink-soft);
+    }
+
+    .wear-badge {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      cursor: pointer;
+      user-select: none;
+    }
+    .wear-badge.on {
+      border-color: var(--leaf);
+      color: var(--moss-deep);
+      background: rgba(106, 154, 114, 0.18);
+    }
+
+    .status-line {
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      min-height: 1.2em;
+      margin-bottom: 10px;
+    }
+
+    .pet-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: rise 1s 0.12s ease both;
+    }
+
+    .pet-item {
+      display: grid;
+      grid-template-columns: 10px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 14px 16px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      font: inherit;
+      color: inherit;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .pet-item:hover { border-color: var(--leaf); }
+    .pet-item.active { border-color: var(--moss); box-shadow: 0 0 0 1px rgba(61,107,79,0.25); }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--leaf);
+    }
+    .dot.lost { background: var(--alert); }
+    .dot.stale { background: #9aa89e; }
+
+    .pet-item .name {
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .pet-item .sub {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+    }
+    .pet-item .side {
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      text-align: right;
+    }
+
+    .panel {
+      display: none;
+      margin-top: 8px;
+      padding: 18px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      animation: rise 0.35s ease both;
+    }
+    .panel.show { display: block; }
+
+    .panel h2 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      margin: 0 0 14px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #fffef9;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font: inherit;
+      color: var(--ink);
+    }
+    .field textarea { min-height: 72px; resize: vertical; }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .detail-chip {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      letter-spacing: 0.03em;
+      color: var(--moss);
+      margin: 4px 0 14px;
+    }
+
+    .vitals-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+    .vital {
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(61, 107, 79, 0.08);
+    }
+    .vital .k { font-size: 0.72rem; color: var(--ink-soft); }
+    .vital .v { font-family: var(--font-display); font-size: 1.4rem; margin-top: 2px; }
+
+    .empty {
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--ink-soft);
+      font-size: 0.92rem;
+    }
+
+    .hidden { display: none !important; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    /* Watch / small wearable screens */
+    @media (max-width: 280px), (max-height: 300px) {
+      body { padding: 6px; }
+      .brand h1 { font-size: 1.2rem; }
+      .brand .en, .toolbar, .wear-row, .hero .label, .hero .meta { display: none; }
+      .hero {
+        padding: 10px 12px;
+        border-radius: 14px;
+        margin-bottom: 8px;
+      }
+      .hero .focus-name { font-size: 1.1rem; margin-bottom: 2px; }
+      .hero .chip { font-size: 0.72rem; margin-bottom: 6px; }
+      .cta-row { margin-top: 6px; }
+      .btn-primary, .btn-ghost { padding: 8px 10px; font-size: 0.75rem; }
+      .pet-item { padding: 8px 10px; border-radius: 10px; gap: 8px; }
+      .pet-item .name { font-size: 0.85rem; }
+      .pet-item .sub { font-size: 0.65rem; }
+      .panel { padding: 10px; border-radius: 12px; }
+      .panel h2 { font-size: 1rem; }
+      .vitals-grid { gap: 6px; }
+      .vital .v { font-size: 1.05rem; }
+      .field { margin-bottom: 8px; }
+      .status-line { font-size: 0.65rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="brand">
+      <h1>芯伴</h1>
+      <span class="en">ChipMate</span>
+    </header>
+
+    <section class="hero" id="hero">
+      <div class="label">当前关注</div>
+      <p class="focus-name" id="focus-name">尚无宠物</p>
+      <div class="chip" id="focus-chip">登记第一只宠物开始</div>
+      <div class="meta" id="focus-meta"></div>
+      <div class="cta-row">
+        <button type="button" class="btn-primary" id="btn-scan">扫读芯片</button>
+        <button type="button" class="btn-ghost" id="btn-add">登记</button>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="搜名字 / 芯片号 / 电话" autocomplete="off" />
+      <button type="button" class="btn-ghost" id="btn-connect" title="连接读卡器">BLE</button>
+    </div>
+
+    <div class="wear-row">
+      <span class="wear-badge" id="ring-badge">戒指 · 点击启用</span>
+      <span class="wear-badge" id="cane-badge">手杖 · 点击启用</span>
+    </div>
+
+    <div class="status-line" id="status"></div>
+
+    <ul class="pet-list" id="pet-list"></ul>
+    <div class="empty hidden" id="empty">还没有宠物档案。点「登记」添加，或扫读芯片自动匹配。</div>
+
+    <section class="panel" id="panel-form">
+      <h2 id="form-title">登记宠物</h2>
+      <form id="pet-form">
+        <input type="hidden" id="f-id" />
+        <div class="field">
+          <label for="f-name">名字</label>
+          <input id="f-name" required maxlength="32" placeholder="豆豆" />
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="f-species">物种</label>
+            <select id="f-species">
+              <option value="dog">狗</option>
+              <option value="cat">猫</option>
+              <option value="other">其他</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-implanted">植入日期</label>
+            <input id="f-implanted" type="date" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-chip">芯片号（15 位）</label>
+          <input id="f-chip" required inputmode="numeric" maxlength="19" placeholder="999 000 123 456 789" />
+        </div>
+        <div class="field">
+          <label for="f-phone">主人电话</label>
+          <input id="f-phone" type="tel" maxlength="20" placeholder="13800000000" />
+        </div>
+        <div class="field">
+          <label for="f-notes">备注</label>
+          <textarea id="f-notes" maxlength="200" placeholder="医院、过敏等"></textarea>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn-primary">保存</button>
+          <button type="button" class="btn-ghost" id="btn-form-cancel">取消</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" id="panel-detail">
+      <h2 id="detail-name">—</h2>
+      <div class="detail-chip" id="detail-chip">—</div>
+      <div id="detail-lost" class="badge-lost hidden">挂失中</div>
+      <div class="vitals-grid">
+        <div class="vital">
+          <div class="k">体温 ℃</div>
+          <div class="v" id="detail-temp">—</div>
+        </div>
+        <div class="vital">
+          <div class="k">活动</div>
+          <div class="v" id="detail-activity">—</div>
+        </div>
+      </div>
+      <p class="status-line" id="detail-info"></p>
+      <div class="actions">
+        <button type="button" class="btn-primary" id="btn-call">拨打主人</button>
+        <button type="button" class="btn-ghost" id="btn-toggle-lost">挂失</button>
+        <button type="button" class="btn-ghost" id="btn-edit">编辑</button>
+        <button type="button" class="btn-ghost" id="btn-delete">删除</button>
+        <button type="button" class="btn-ghost" id="btn-detail-close">关闭</button>
+      </div>
+    </section>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>

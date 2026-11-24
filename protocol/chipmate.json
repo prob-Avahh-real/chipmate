@@ -1,0 +1,29 @@
+{
+  "name": "ChipMate",
+  "version": 1,
+  "advertise_prefix": "ChipMate-",
+  "ble": {
+    "service": "c010a100-0001-4000-8000-000000c01001",
+    "status": "c010a101-0001-4000-8000-000000c01001",
+    "scan": "c010a102-0001-4000-8000-000000c01001",
+    "vitals": "c010a103-0001-4000-8000-000000c01001",
+    "control": "c010a104-0001-4000-8000-000000c01001"
+  },
+  "commands": {
+    "REQUEST_STATUS": 1,
+    "REQUEST_SCAN": 2,
+    "PING": 5
+  },
+  "events": {
+    "STATUS": 128,
+    "SCAN_RESULT": 129,
+    "VITALS": 130,
+    "PONG": 133,
+    "ERROR": 143
+  },
+  "demo_chip_ids": [
+    "999000123456789",
+    "900123456789012",
+    "985112233445566"
+  ]
+}
