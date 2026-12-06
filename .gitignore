@@ -15,17 +15,3 @@ ios/App/App/public/
 *.iml
 firmware/.pio/
 firmware/.vscode/
-
-# Build, cache & secret exclusions
-.env
-.env.*
-!.env.example
-.npm-cache/
-.build/
-DerivedData/
-.gradle/
-__pycache__/
-.venv/
-*.apk
-*.aab
-*.ipa
